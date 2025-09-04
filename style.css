@@ -1,0 +1,92 @@
+/* === Fondo animado y alegre === */
+body {
+  font-family: 'Comic Sans MS', Arial, sans-serif;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f, #ffdde1, #c2e9fb);
+  background-size: 400% 400%;
+  animation: fondoAnimado 12s ease infinite;
+  text-align: center;
+  padding: 30px;
+  margin: 0;
+}
+
+/* Animación del fondo */
+@keyframes fondoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Títulos === */
+h1 {
+  color: #ff4081;
+  text-shadow: 2px 2px #fff;
+  font-size: 2.5em;
+}
+
+h2 {
+  color: #2196f3;
+}
+
+p {
+  font-size: 18px;
+  color: #333;
+}
+
+/* === Botones y enlaces === */
+.btn, button, a {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 24px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  background-color: #ff9800;
+  color: white;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover, button:hover, a:hover {
+  transform: scale(1.1);
+  background-color: #e65100;
+}
+
+/* === Inputs === */
+input, select {
+  font-size: 18px;
+  padding: 10px;
+  margin: 8px;
+  border-radius: 12px;
+  border: 2px solid #ccc;
+  text-align: center;
+}
+
+/* === Cuadros === */
+#instrucciones, #resultado-box, #ejercicio-box {
+  background-color: #ffffffcc;
+  border: 3px solid #ff80ab;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 500px;
+  box-shadow: 3px 3px 12px rgba(0,0,0,0.3);
+}
+
+#ejercicio {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+#resultado {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+#mensaje {
+  font-size: 20px;
+  font-weight: bold;
+}

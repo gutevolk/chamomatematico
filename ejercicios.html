@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios Matemáticos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎲 Ejercicios Matemáticos</h1>
+
+  <div id="ejercicio-box">
+    <p id="ejercicio">Haz clic en "Nuevo ejercicio" para empezar</p>
+    <input type="number" id="respuesta" placeholder="Tu respuesta">
+    <br>
+    <button onclick="comprobar()">Comprobar</button>
+    <button onclick="nuevoEjercicio()">Nuevo ejercicio</button>
+    <p id="mensaje"></p>
+  </div>
+
+  <a href="index.html" class="btn">🏠 Volver al Inicio</a>
+
+  <script>
+    let num1, num2, op, sol;
+    let ultimo = "";
+
+    function nuevoEjercicio(){
+      const ops = ["+", "-", "*", "/"];
+      num1 = Math.floor(Math.random()*10)+1;
+      num2 = Math.floor(Math.random()*10)+1;
+      op = ops[Math.floor(Math.random()*ops.length)];
+
+      // Para evitar divisiones con decimales feos
+      if(op === "/") {
+        sol = num1;
+        num1 = num1 * num2;
+      }
+
+      let ex = `${num1} ${op} ${num2}`;
+      if(ex === ultimo) return nuevoEjercicio(); // evitar repetición inmediata
+      ultimo = ex;
+
+      switch(op){
+        case "+": sol=num1+num2; break;
+        case "-": sol=num1-num2; break;
+        case "*": sol=num1*num2; break;
+        case "/": sol=num1/num2; break;
+      }
+
+      document.getElementById('ejercicio').textContent = "Resuelve: " + ex;
+      document.getElementById('respuesta').value = "";
+      document.getElementById('mensaje').textContent = "";
+    }
+
+    function comprobar(){
+      const resp = Number(document.getElementById('respuesta').value);
+      const msg = document.getElementById('mensaje');
+      if(resp===sol) {
+        msg.textContent="🎉 ¡Correcto!";
+        msg.style.color="green";
+      } else {
+        msg.textContent=`❌ Incorrecto. La respuesta era ${sol}`;
+        msg.style.color="red";
+      }
+    }
+  </script>
+</body>
+</html>
